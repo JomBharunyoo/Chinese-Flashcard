@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinese Flashcards — C1001 & C1002</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f6fa;color:#202124;font-family:Arial,"Noto Sans Thai",sans-serif}
+header{background:#fff;padding:17px;text-align:center;border-bottom:1px solid #e3e5e8;position:sticky;top:0;z-index:3}
+h1{margin:0;font-size:23px} h2{font-size:20px;margin:8px 0 16px} .wrap{max-width:760px;margin:auto;padding:22px 16px}
+.course{margin:0 0 22px} .course-title{font-size:17px;font-weight:700;margin:0 0 10px;color:#444}
+.grid{display:grid;gap:11px} button{border:0;border-radius:14px;padding:15px 16px;font-size:16px;cursor:pointer;background:white;box-shadow:0 2px 10px #00000010;color:#222}
+.week{text-align:left} .week strong{display:block;font-size:18px;margin-bottom:4px} .week span{color:#666;font-size:14px}
+.course2{border-top:1px solid #ddd;padding-top:18px} .all{background:#202124;color:white} .all span{color:#ddd}
+.hidden{display:none!important} .progress{text-align:center;color:#666;margin:8px 0 18px}
+.card-wrap{perspective:1000px;max-width:620px;margin:0 auto 18px} .card{height:330px;position:relative;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+.card.flipped{transform:rotateY(180deg)} .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:23px;background:#fff;box-shadow:0 8px 28px #00000014;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.word{font-size:76px;font-weight:700} .hint{margin-top:18px;color:#999;font-size:14px} .back{transform:rotateY(180deg)} .back .word{font-size:58px}
+.pinyin{font-size:29px;margin:13px 0} .meaning{font-size:22px;line-height:1.5}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:auto} .home{display:block;margin:16px auto;background:transparent;box-shadow:none;color:#555}
+@media(max-width:500px){.card{height:290px}.word{font-size:62px}.back .word{font-size:48px}.pinyin{font-size:25px}.meaning{font-size:19px}}
+</style></head><body>
+<header><h1>🇨🇳 Chinese Flashcards</h1></header>
+<section id="home" class="wrap">
+<h2>เลือกหลักสูตรและสัปดาห์</h2>
+<div class="course"><div class="course-title">C1001 — คำศัพท์เดิม</div><div class="grid">
+<button class="week" onclick="start('C1001',1)"><strong>Week 1</strong><span>24 คำ</span></button>
+<button class="week" onclick="start('C1001',2)"><strong>Week 2</strong><span>15 คำ</span></button>
+<button class="week" onclick="start('C1001',3)"><strong>Week 3</strong><span>18 คำ</span></button>
+<button class="week" onclick="start('C1001',4)"><strong>Week 4</strong><span>15 คำ</span></button>
+<button class="week all" onclick="start('C1001',0)"><strong>🎲 Random — C1001</strong><span>รวม 72 คำ</span></button>
+</div></div>
+<div class="course course2"><div class="course-title">C1002 — คำศัพท์ใหม่จากรูปภาพ</div><div class="grid">
+<button class="week" onclick="start('C1002',3)"><strong>Week 3</strong><span>40 คำ</span></button>
+<button class="week" onclick="start('C1002',4)"><strong>Week 4</strong><span>40 คำ</span></button>
+<button class="week all" onclick="start('C1002',0)"><strong>🎲 Random — C1002</strong><span>รวม 80 คำ</span></button>
+</div></div>
+<button class="week all" style="width:100%" onclick="start('ALL',0)"><strong>🎲 Random — ทุกหลักสูตรและทุกสัปดาห์</strong><span>รวม 152 cards</span></button>
+</section>
+<section id="study" class="wrap hidden">
+<h2 id="title" style="text-align:center"></h2><div id="progress" class="progress"></div>
+<div class="card-wrap"><div id="card" class="card" onclick="flip()">
+<div class="face"><div id="front" class="word"></div><div class="hint">แตะการ์ดเพื่อดู Pinyin และความหมาย</div></div>
+<div class="face back"><div id="back" class="word"></div><div id="pinyin" class="pinyin"></div><div id="meaning" class="meaning"></div></div>
+</div></div>
+<div class="controls"><button onclick="prev()">← ก่อนหน้า</button><button onclick="next()">ถัดไป →</button><button onclick="shuffle()">🔀 Shuffle</button><button onclick="resetDeck()">↻ Reset</button></div>
+<button class="home" onclick="goHome()">← กลับหน้าหลัก</button>
+</section>
+<script>
+const DATA={"C1001": {"1": [["我", "wǒ", "ฉัน / ผม"], ["你", "nǐ", "คุณ / เธอ"], ["他", "tā", "เขา (ผู้ชาย)"], ["她", "tā", "เธอ (ผู้หญิง)"], ["好", "hǎo", "ดี / สวัสดี"], ["一", "yī", "หนึ่ง"], ["二", "èr", "สอง"], ["三", "sān", "สาม"], ["四", "sì", "สี่"], ["五", "wǔ", "ห้า"], ["六", "liù", "หก"], ["七", "qī", "เจ็ด"], ["八", "bā", "แปด"], ["九", "jiǔ", "เก้า"], ["十", "shí", "สิบ"], ["百", "bǎi", "ร้อย"], ["千", "qiān", "พัน"], ["万", "wàn", "หมื่น"], ["大", "dà", "ใหญ่"], ["不", "bù", "ไม่"], ["口", "kǒu", "ปาก / ลักษณนามของคนในครอบครัว"], ["白", "bái", "สีขาว"], ["马", "mǎ", "ม้า"], ["女", "nǚ", "ผู้หญิง / หญิง"]], "2": [["忙", "máng", "ยุ่ง"], ["吗", "ma", "ไหม / หรือไม่"], ["很", "hěn", "มาก / ค่อนข้าง"], ["汉语", "Hànyǔ", "ภาษาจีน"], ["泰语", "Tàiyǔ", "ภาษาไทย"], ["英语", "Yīngyǔ", "ภาษาอังกฤษ"], ["难", "nán", "ยาก"], ["太", "tài", "เกินไป / มากเกินไป"], ["爸爸", "bàba", "พ่อ / คุณพ่อ"], ["妈妈", "māma", "แม่ / คุณแม่"], ["妹妹", "mèimei", "น้องสาว"], ["弟弟", "dìdi", "น้องชาย"], ["姐姐", "jiějie", "พี่สาว"], ["男", "nán", "ผู้ชาย / ชาย"], ["白", "bái", "สีขาว"]], "3": [["学", "xué", "เรียน / ศึกษา"], ["英语", "Yīngyǔ", "ภาษาอังกฤษ"], ["汉语", "Hànyǔ", "ภาษาจีน"], ["对", "duì", "ถูก / ใช่ / ต่อ"], ["明天", "míngtiān", "พรุ่งนี้"], ["今天", "jīntiān", "วันนี้"], ["昨天", "zuótiān", "เมื่อวาน"], ["见", "jiàn", "พบ / เจอ / เห็น"], ["去", "qù", "ไป"], ["邮", "yóu", "ไปรษณีย์ / ส่งทางไปรษณีย์"], ["局", "jú", "สำนักงาน / หน่วยงาน"], ["寄", "jì", "ส่ง / ฝากส่ง"], ["信", "xìn", "จดหมาย / ข่าวสาร"], ["银行", "yínháng", "ธนาคาร"], ["取", "qǔ", "ถอน / รับ / เอา"], ["钱", "qián", "เงิน"], ["北京", "Běijīng", "ปักกิ่ง"], ["学校", "xuéxiào", "โรงเรียน"]], "4": [["年", "nián", "ปี"], ["月", "yuè", "เดือน / พระจันทร์"], ["号", "hào", "วันที่ / หมายเลข"], ["日", "rì", "วัน / วันที่ / พระอาทิตย์"], ["星期", "xīngqī", "สัปดาห์ / วันในสัปดาห์"], ["几", "jǐ", "กี่ / เท่าไร"], ["哪儿", "nǎr", "ที่ไหน"], ["那儿", "nàr", "ที่นั่น"], ["回", "huí", "กลับ / กลับไป"], ["来", "lái", "มา"], ["学校", "xuéxiào", "โรงเรียน"], ["再见", "zàijiàn", "ลาก่อน / แล้วพบกันใหม่"], ["对不起", "duìbuqǐ", "ขอโทษ"], ["没关系", "méiguānxi", "ไม่เป็นไร"], ["天安门", "Tiān'ānmén", "เทียนอันเหมิน"]]}, "C1002": {"3": [["早上", "zǎoshang", "ตอนเช้า"], ["下午", "xiàwǔ", "ตอนบ่าย"], ["中午", "zhōngwǔ", "ตอนเที่ยง"], ["晚上", "wǎnshang", "ตอนเย็น / กลางคืน"], ["凌晨", "língchén", "เช้ามืด / หลังเที่ยงคืน"], ["吃", "chī", "กิน"], ["饭", "fàn", "ข้าว / อาหาร"], ["食堂", "shítáng", "โรงอาหาร"], ["馒头", "mántou", "หมั่นโถว"], ["米饭", "mǐfàn", "ข้าวสวย"], ["米", "mǐ", "ข้าวสาร / เมล็ดข้าว"], ["要", "yào", "ต้องการ / เอา"], ["个", "gè", "ลักษณนามทั่วไป"], ["碗", "wǎn", "ชาม / ลักษณนามสำหรับอาหารในชาม"], ["鸡蛋", "jīdàn", "ไข่ไก่"], ["鸡", "jī", "ไก่"], ["蛋", "dàn", "ไข่"], ["汤", "tāng", "ซุป / น้ำแกง"], ["啤酒", "píjiǔ", "เบียร์"], ["酒", "jiǔ", "เหล้า / เครื่องดื่มแอลกอฮอล์"], ["这些", "zhèxiē", "เหล่านี้"], ["些", "xiē", "บาง / จำนวนหนึ่ง"], ["一些", "yìxiē", "บางส่วน / เล็กน้อย"], ["那些", "nàxiē", "เหล่านั้น"], ["饺子", "jiǎozi", "เกี๊ยว / เกี๊ยวจีน"], ["包子", "bāozi", "ซาลาเปา"], ["面条", "miàntiáo", "บะหมี่ / เส้นก๋วยเตี๋ยว"], ["瓶", "píng", "ขวด / ลักษณนามสำหรับขวด"], ["杯", "bēi", "แก้ว / ถ้วย"], ["条", "tiáo", "ลักษณนามสำหรับของยาว"], ["筷子", "kuàizi", "ตะเกียบ"], ["书", "shū", "หนังสือ"], ["词典", "cídiǎn", "พจนานุกรม"], ["电脑", "diànnǎo", "คอมพิวเตอร์"], ["伞", "sǎn", "ร่ม"], ["汽车", "qìchē", "รถยนต์"], ["电视", "diànshì", "โทรทัศน์"], ["录音机", "lùyīnjī", "เครื่องบันทึกเสียง"], ["手机", "shǒujī", "โทรศัพท์มือถือ"], ["台", "tái", "ลักษณนามสำหรับเครื่องใช้ไฟฟ้า / เครื่องจักร"]], "4": [["多少", "duōshao", "เท่าไร / จำนวนเท่าไร"], ["吧", "ba", "คำลงท้ายเพื่อเสนอแนะ / ทำให้น้ำเสียง软ลง"], ["了", "le", "คำช่วยแสดงการเปลี่ยนแปลงหรือเหตุการณ์แล้วเสร็จ"], ["贵", "guì", "แพง"], ["便宜", "piányi", "ถูก / ราคาถูก"], ["一点儿", "yìdiǎnr", "นิดหน่อย"], ["斤", "jīn", "จิน (500 กรัม)"], ["公斤", "gōngjīn", "กิโลกรัม"], ["苹果", "píngguǒ", "แอปเปิล"], ["火龙果", "huǒlóngguǒ", "แก้วมังกร"], ["买", "mǎi", "ซื้อ"], ["水果", "shuǐguǒ", "ผลไม้"], ["找", "zhǎo", "หา / เงินทอน"], ["给", "gěi", "ให้"], ["一共", "yígòng", "รวมทั้งหมด"], ["两", "liǎng", "สอง (ใช้บอกจำนวน)"], ["草莓", "cǎoméi", "สตรอว์เบอร์รี"], ["西瓜", "xīguā", "แตงโม"], ["桃", "táo", "ลูกพีช"], ["荔枝", "lìzhī", "ลิ้นจี่"], ["木瓜", "mùguā", "มะละกอ"], ["柿子", "shìzi", "ลูกพลับ"], ["卖", "mài", "ขาย"], ["香蕉", "xiāngjiāo", "กล้วย"], ["怎么", "zěnme", "อย่างไร / ทำไม"], ["橘子", "júzi", "ส้ม"], ["龙眼", "lóngyǎn", "ลำไย"], ["山竹", "shānzhú", "มังคุด"], ["红毛丹", "hóngmáodān", "เงาะ"], ["榴莲", "liúlián", "ทุเรียน"], ["别的", "biéde", "อย่างอื่น / อื่น ๆ"], ["还", "hái", "ยัง / อีก"], ["分", "fēn", "เฟิน (หน่วยเงิน 1/100 หยวน) / นาที"], ["角", "jiǎo", "เจี่ยว (หน่วยเงิน 1/10 หยวน)"], ["毛", "máo", "เหมา (ภาษาพูดของ 角)"], ["人民币", "Rénmínbì", "เงินหยวน / สกุลเงินจีน"], ["块", "kuài", "ไคว่ (ภาษาพูดของหยวน)"], ["元", "yuán", "หยวน"], ["少", "shǎo", "น้อย"], ["多", "duō", "มาก"]]}};
+let deck=[],index=0,currentCourse="C1001",currentWeek=1;
+function getDeck(course,week){
+ if(course==="ALL") return [...Object.values(DATA.C1001).flat(),...Object.values(DATA.C1002).flat()];
+ if(week===0) return Object.values(DATA[course]).flat();
+ return [...DATA[course][String(week)]];
+}
+function start(course,week){
+ currentCourse=course;currentWeek=week;deck=getDeck(course,week);index=0;
+ document.getElementById("home").classList.add("hidden");document.getElementById("study").classList.remove("hidden");
+ let label=course==="ALL"?"All courses":course;
+ document.getElementById("title").textContent=week===0?(course==="ALL"?"Random — All courses":"Random — "+course):label+" — Week "+week;
+ show();
+}
+function show(){
+ const x=deck[index];document.getElementById("card").classList.remove("flipped");
+ document.getElementById("front").textContent=x[0];document.getElementById("back").textContent=x[0];
+ document.getElementById("pinyin").textContent=x[1];document.getElementById("meaning").textContent=x[2];
+ document.getElementById("progress").textContent=(index+1)+" / "+deck.length;
+}
+function flip(){document.getElementById("card").classList.toggle("flipped")}
+function next(){index=(index+1)%deck.length;show()}
+function prev(){index=(index-1+deck.length)%deck.length;show()}
+function shuffle(){for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}index=0;show()}
+function resetDeck(){deck=getDeck(currentCourse,currentWeek);index=0;show()}
+function goHome(){document.getElementById("study").classList.add("hidden");document.getElementById("home").classList.remove("hidden")}
+document.addEventListener("keydown",e=>{if(document.getElementById("study").classList.contains("hidden"))return;if(e.code==="Space"){e.preventDefault();flip()}else if(e.key==="ArrowRight")next();else if(e.key==="ArrowLeft")prev()});
+</script></body></html>
